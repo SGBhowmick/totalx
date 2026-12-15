@@ -7,8 +7,10 @@ environment:
   sdk: ^3.13.0
 
 dependencies:
+  equatable: ^3.0.0
   flutter:
     sdk: flutter
+  flutter_bloc: ^9.1.2
 
 dev_dependencies:
   flutter_test:
