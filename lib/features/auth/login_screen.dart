@@ -23,14 +23,13 @@ class _LoginState extends State<Login> {
           clientId: Platform.isIOS
               ? DefaultFirebaseOptions.ios.iosClientId
               : null,
-          serverClientId:
-              '814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com',
+          serverClientId: '814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com',
         );
         _googleInitialized = true;
       }
 
-      final GoogleSignInAccount googleUser =
-          await GoogleSignIn.instance.authenticate();
+      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
+          .authenticate();
 
       final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
@@ -111,14 +110,18 @@ class _LoginState extends State<Login> {
                 ),
               ),
               label: Text(
-                'Login',
+                'Continue with Google',
                 style: TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w500,
                   color: Colors.black,
                 ),
               ),
-              icon: Icon(Icons.login, color: Colors.black),
+              icon: SizedBox(
+                height: 16,
+                width: 16,
+                child: Image(image: AssetImage('assets/icons/google.png')),
+              ),
               onPressed: () {
                 _signInWithGoogle();
               },

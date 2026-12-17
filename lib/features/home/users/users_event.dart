@@ -1,4 +1,4 @@
-enum AgeSortOption { all, below25, above25 }
+enum AgeSortOption { all, below60, above60 }
 
 abstract class UserEvent {}
 

@@ -26,14 +26,15 @@ class UserState {
   List<UserModel> get visibleUsers {
     final q = search.trim().toLowerCase();
     return users.where((u) {
-      final matchText = q.isEmpty ||
+      final matchText =
+          q.isEmpty ||
           u.name.toLowerCase().contains(q) ||
           u.phone.toLowerCase().contains(q);
 
       final matchAge = switch (sortOption) {
         AgeSortOption.all => true,
-        AgeSortOption.below25 => u.age < 25,
-        AgeSortOption.above25 => u.age > 25,
+        AgeSortOption.below60 => u.age < 60,
+        AgeSortOption.above60 => u.age > 60,
       };
 
       return matchText && matchAge;
@@ -48,16 +49,15 @@ class UserState {
     bool? loadingMore,
     String? search,
     AgeSortOption? sortOption,
-  }) =>
-      UserState(
-        users: users ?? this.users,
-        lastDoc: identical(lastDoc, _unset)
-            ? this.lastDoc
-            : lastDoc as DocumentSnapshot<Map<String, dynamic>>?,
-        hasMore: hasMore ?? this.hasMore,
-        loading: loading ?? this.loading,
-        loadingMore: loadingMore ?? this.loadingMore,
-        search: search ?? this.search,
-        sortOption: sortOption ?? this.sortOption,
-      );
+  }) => UserState(
+    users: users ?? this.users,
+    lastDoc: identical(lastDoc, _unset)
+        ? this.lastDoc
+        : lastDoc as DocumentSnapshot<Map<String, dynamic>>?,
+    hasMore: hasMore ?? this.hasMore,
+    loading: loading ?? this.loading,
+    loadingMore: loadingMore ?? this.loadingMore,
+    search: search ?? this.search,
+    sortOption: sortOption ?? this.sortOption,
+  );
 }

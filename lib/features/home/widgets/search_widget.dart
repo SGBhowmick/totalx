@@ -9,7 +9,7 @@ class SearchWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 45,
+      height: 50,
       child: SearchBar(
         side: WidgetStatePropertyAll(
           BorderSide(color: Colors.black.withAlpha(100)),

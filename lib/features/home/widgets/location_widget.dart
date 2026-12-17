@@ -6,12 +6,12 @@ class LocationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.all(2.0),
       child: Row(
         children: const [
           Icon(Icons.location_on, size: 20, color: Colors.white),
           SizedBox(width: 2),
-          Text('Nilambur', style: TextStyle(color: Colors.white, fontSize: 14)),
+          Text('Nilambur', style: TextStyle(color: Colors.white, fontSize: 16)),
         ],
       ),
     );
