@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:totalx/features/home/home.dart';
+import 'package:totalx/firebase_options.dart';
 
 class Login extends StatefulWidget {
   const Login({super.key});
@@ -11,16 +14,27 @@ class Login extends StatefulWidget {
 }
 
 class _LoginState extends State<Login> {
+  bool _googleInitialized = false;
+
   Future<void> _signInWithGoogle() async {
     try {
-      final GoogleSignInAccount googleUser = await GoogleSignIn.instance
-          .authenticate();
+      if (!_googleInitialized) {
+        await GoogleSignIn.instance.initialize(
+          clientId: Platform.isIOS
+              ? DefaultFirebaseOptions.ios.iosClientId
+              : null,
+          serverClientId:
+              '814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com',
+        );
+        _googleInitialized = true;
+      }
 
-      final GoogleSignInAuthentication googleAuth =
-          await googleUser.authentication;
+      final GoogleSignInAccount googleUser =
+          await GoogleSignIn.instance.authenticate();
+
+      final GoogleSignInAuthentication googleAuth = googleUser.authentication;
 
       final OAuthCredential credential = GoogleAuthProvider.credential(
-        accessToken: googleAuth.idToken,
         idToken: googleAuth.idToken,
       );
 
