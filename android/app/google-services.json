@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "814986494460",
+    "project_id": "totalx-sample",
+    "storage_bucket": "totalx-sample.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814986494460:android:9893645cd79d1ce277f279",
+        "android_client_info": {
+          "package_name": "com.example.totalx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyhLChc8-brRq6utqKrpViZmk8jIao3TI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "814986494460-fk216e3p1d8bmvcganmchlpi64natnrk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.totalx"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814986494460:android:33f22f0c987290d577f279",
+        "android_client_info": {
+          "package_name": "com.sample.totalx"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAyhLChc8-brRq6utqKrpViZmk8jIao3TI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "814986494460-4b9rmuu74ob6nj2feu10su463d7mtvhi.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "814986494460-fk216e3p1d8bmvcganmchlpi64natnrk.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.totalx"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
