@@ -26,6 +26,7 @@ class _HomeState extends State<Home> {
           return Scaffold(
             backgroundColor: Colors.grey.shade100,
             appBar: AppBar(
+              toolbarHeight: 100,
               title: const LocationWidget(),
               backgroundColor: Colors.black,
             ),
@@ -33,10 +34,7 @@ class _HomeState extends State<Home> {
               backgroundColor: Colors.black,
               foregroundColor: Colors.white,
               onPressed: () async {
-                final added = await Navigator.push<bool>(
-                  context,
-                  MaterialPageRoute(builder: (_) => const AddUserScreen()),
-                );
+                final added = await showAddUserDialog(context);
                 if (added == true && context.mounted) {
                   context.read<UserBloc>().add(LoadUsers());
                 }
@@ -48,6 +46,7 @@ class _HomeState extends State<Home> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: 8),
                   Row(
                     children: [
                       const Expanded(child: SearchWidget()),
@@ -73,7 +72,7 @@ class _HomeState extends State<Home> {
                   Text(
                     'Users Lists',
                     style: TextStyle(
-                      fontSize: 14,
+                      fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.grey.shade800,
                     ),
