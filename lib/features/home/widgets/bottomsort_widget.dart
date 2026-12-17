@@ -21,50 +21,56 @@ void showSortSheet(BuildContext context) {
   AgeSortOption selected = bloc.state.sortOption;
 
   showModalBottomSheet(
+    backgroundColor: Colors.white,
     context: context,
     shape: const RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
     ),
     builder: (ctx) {
       return StatefulBuilder(
         builder: (ctx, setModalState) {
-          return Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Sort',
-                  style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
-                ),
-                RadioGroup<AgeSortOption>(
-                  groupValue: selected,
-                  onChanged: (val) {
-                    if (val == null) return;
-                    setModalState(() => selected = val);
-                    bloc.add(ApplyAgeSort(val));
-                    Navigator.pop(ctx);
-                  },
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: const [
-                      RadioListTile<AgeSortOption>(
-                        title: Text('All'),
-                        value: AgeSortOption.all,
-                      ),
-                      RadioListTile<AgeSortOption>(
-                        title: Text('Age: Below 25'),
-                        value: AgeSortOption.below25,
-                      ),
-                      RadioListTile<AgeSortOption>(
-                        title: Text('Age: Above 25'),
-                        value: AgeSortOption.above25,
-                      ),
-                    ],
+          Widget buildOption(String label, AgeSortOption option) {
+            final isSelected = selected == option;
+            return ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              onTap: () {
+                setModalState(() => selected = option);
+                bloc.add(ApplyAgeSort(option));
+                Navigator.pop(ctx);
+              },
+              leading: Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: isSelected ? Colors.blueAccent : Colors.grey,
+                    width: isSelected ? 5 : 2,
                   ),
                 ),
-              ],
+              ),
+              title: Text(label),
+            );
+          }
+
+          return SizedBox(
+            height: 280,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Sort',
+                    style: TextStyle(fontSize: 18, fontWeight: FontWeight.w600),
+                  ),
+                  const SizedBox(height: 12),
+                  buildOption('All', AgeSortOption.all),
+                  buildOption('Age: Below 60', AgeSortOption.below60),
+                  buildOption('Age: Above 60', AgeSortOption.above60),
+                ],
+              ),
             ),
           );
         },

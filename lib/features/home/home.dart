@@ -31,6 +31,11 @@ class _HomeState extends State<Home> {
               backgroundColor: Colors.black,
             ),
             floatingActionButton: FloatingActionButton(
+              enableFeedback: true,
+
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(36),
+              ),
               backgroundColor: Colors.black,
               foregroundColor: Colors.white,
               onPressed: () async {
@@ -61,9 +66,13 @@ class _HomeState extends State<Home> {
                           ),
                         ),
                         child: IconButton(
-                          icon: const Icon(Icons.sort),
-                          color: Colors.white,
                           onPressed: () => showSortSheet(context),
+                          icon: Image.asset(
+                            'assets/icons/sort.png',
+                            width: 42,
+                            height: 42,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                     ],

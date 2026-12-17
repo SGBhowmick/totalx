@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -36,7 +37,12 @@ class _AddUserDialogState extends State<_AddUserDialog> {
   }
 
   Future<void> _pickImage() async {
-    final picked = await ImagePicker().pickImage(source: ImageSource.gallery);
+    final picked = await ImagePicker().pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 300,
+      maxHeight: 300,
+      imageQuality: 70,
+    );
     if (picked != null) {
       setState(() => _imageFile = File(picked.path));
     }
@@ -50,14 +56,28 @@ class _AddUserDialogState extends State<_AddUserDialog> {
     if (name.isEmpty || phone.isEmpty) return;
 
     setState(() => _saving = true);
-    await FirebaseFirestore.instance.collection('users').add({
-      'name': name,
-      'phone': phone,
-      'age': age,
-      'imageUrl': '',
-      'createdAt': FieldValue.serverTimestamp(),
-    });
-    if (mounted) Navigator.pop(context, true);
+    try {
+      String imageUrl = '';
+      if (_imageFile != null) {
+        final bytes = await _imageFile!.readAsBytes();
+        imageUrl = 'data:image/jpeg;base64,${base64Encode(bytes)}';
+      }
+      await FirebaseFirestore.instance.collection('users').add({
+        'name': name,
+        'phone': phone,
+        'age': age,
+        'imageUrl': imageUrl,
+        'createdAt': FieldValue.serverTimestamp(),
+      });
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Failed to add user.')));
+      }
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
   }
 
   @override
